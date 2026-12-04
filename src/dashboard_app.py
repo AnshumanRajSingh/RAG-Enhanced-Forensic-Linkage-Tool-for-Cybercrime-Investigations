@@ -77,8 +77,16 @@ def render_dashboard() -> None:
         agraph(nodes=nodes, edges=edges, config=config)
 
 
+def _is_streamlit_runtime() -> bool:
+    try:
+        from streamlit.runtime import exists
+        return bool(exists())
+    except Exception:
+        return False
+
+
 if __name__ == "__main__":
-    if "streamlit" in sys.modules:
+    if _is_streamlit_runtime():
         render_dashboard()
     else:
         nodes, edges, _ = build_forensic_graph_elements()

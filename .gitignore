@@ -5,3 +5,5 @@ __pycache__/
 .vscode/
 neo4j_data/
 qdrant_data/lib/
+qdrant_storage/
+qdrant_storage/

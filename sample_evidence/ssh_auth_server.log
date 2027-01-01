@@ -1,0 +1,2 @@
+Nov 18 01:40:12 gateway-node-04 sshd[9912]: Accepted publickey for root from 185.220.101.45 port 51822 ssh2: ED25519 SHA256:k9xPq2Lm7vR8zW1n
+Nov 18 01:45:03 gateway-node-04 kernel: [AUDIT] Outbound RPC call to wallet 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy initiated by session 9912 (user=PhantomByte)

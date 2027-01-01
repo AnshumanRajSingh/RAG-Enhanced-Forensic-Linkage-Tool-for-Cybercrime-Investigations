@@ -1,0 +1,3 @@
+[2026-11-18 01:42:10 UTC] @PhantomByte: Move the 8.90 BTC from cold storage 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy before sunrise.
+[2026-11-18 01:43:05 UTC] @ViperOps: Routing through Frankfurt relay 185.220.101.45 on port 443. Confirm destination wallet.
+[2026-11-18 01:44:22 UTC] @PhantomByte: Send full 8.90 BTC tranche to bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq and wipe local logs.

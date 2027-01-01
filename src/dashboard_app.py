@@ -24,7 +24,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Theme-adaptive layout (works seamlessly in both Light and Dark mode)
+# Glassmorphism + theme-adaptive layout with larger fonts everywhere
 st.markdown(
     """
     <style>
@@ -32,133 +32,237 @@ st.markdown(
     section[data-testid="stSidebar"], button[data-testid="stSidebarCollapsedControl"] {
         display: none !important;
     }
+
+    /* Ambient layered background so frosted glass blur stands out */
+    html, body, [data-testid="stAppViewContainer"] {
+        font-size: 18px !important;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(225, 29, 72, 0.16), transparent 40%),
+            radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.18), transparent 42%),
+            radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.10), transparent 45%),
+            var(--background-color) !important;
+        background-attachment: fixed !important;
+    }
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+    }
+
+    /* Global font scale-up across the app */
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stAlert"] p,
+    [data-testid="stExpander"] summary p,
+    label,
+    .stTextInput input,
+    .stSelectbox div[data-baseweb="select"] {
+        font-size: 1.12rem !important;
+        line-height: 1.6 !important;
+    }
+    [data-testid="stCaptionContainer"] p {
+        font-size: 1.0rem !important;
+    }
+    [data-testid="stHeadingWithActionElements"] h2,
+    h2 {
+        font-size: 1.85rem !important;
+    }
+    [data-testid="stHeadingWithActionElements"] h3,
+    h3 {
+        font-size: 1.55rem !important;
+    }
+    [data-testid="stDataFrame"] {
+        font-size: 1.05rem !important;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Shared frosted-glass surface for banner, cards, and expanders */
+    .top-banner,
+    .metric-box,
+    .answer-card,
+    .entity-card,
+    [data-testid="stExpander"] {
+        background: rgba(128, 128, 148, 0.10) !important;
+        backdrop-filter: blur(16px) saturate(140%) !important;
+        -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+
+    [data-testid="stExpander"] {
+        border-radius: 14px !important;
+        overflow: hidden !important;
+    }
+
+    .stTextInput input,
+    .stSelectbox div[data-baseweb="select"] > div {
+        background: rgba(128, 128, 148, 0.12) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        border-radius: 12px !important;
+        color: var(--text-color) !important;
+    }
+    .stTextInput input {
+        padding: 12px 16px !important;
+    }
+    .stTextInput input:focus {
+        border-color: rgba(225, 29, 72, 0.70) !important;
+        box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18) !important;
+    }
+
     .top-banner {
-        background: var(--secondary-background-color);
-        border: 1px solid rgba(128, 128, 128, 0.30);
-        border-top: 4px solid #e11d48;
-        border-radius: 10px;
-        padding: 18px 24px;
-        margin-bottom: 14px;
+        border-top: 4px solid #e11d48 !important;
+        border-radius: 18px;
+        padding: 24px 30px;
+        margin-bottom: 18px;
     }
     .top-banner h1 {
         margin: 0;
-        font-size: 1.85rem;
+        font-size: 2.35rem !important;
         color: var(--text-color);
+        letter-spacing: -0.02em;
     }
     .top-banner p {
-        margin: 4px 0 12px 0;
-        font-size: 0.98rem;
+        margin: 6px 0 16px 0;
+        font-size: 1.18rem !important;
         color: var(--text-color);
-        opacity: 0.78;
+        opacity: 0.85;
     }
     .status-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
     }
     .status-pill {
-        font-size: 0.78rem;
+        font-size: 0.95rem !important;
         font-weight: 600;
-        padding: 4px 10px;
+        padding: 6px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(128, 128, 128, 0.35);
-        background-color: var(--background-color);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(128, 128, 148, 0.12);
         color: var(--text-color);
     }
     .status-pill.green {
-        border-color: rgba(22, 163, 74, 0.55);
-        color: #16a34a;
+        background: rgba(22, 163, 74, 0.14);
+        border-color: rgba(22, 163, 74, 0.45);
+        color: #22c55e;
     }
     .status-pill.blue {
-        border-color: rgba(37, 99, 235, 0.55);
-        color: #2563eb;
+        background: rgba(37, 99, 235, 0.14);
+        border-color: rgba(59, 130, 246, 0.45);
+        color: #60a5fa;
     }
     .status-pill.gold {
-        border-color: rgba(202, 138, 4, 0.55);
-        color: #ca8a04;
+        background: rgba(202, 138, 4, 0.14);
+        border-color: rgba(234, 179, 8, 0.45);
+        color: #facc15;
     }
+
     .metric-box {
-        background-color: var(--secondary-background-color);
-        border: 1px solid rgba(128, 128, 128, 0.28);
-        border-top: 3px solid rgba(128, 128, 128, 0.4);
-        border-radius: 8px;
-        padding: 14px 18px;
-        transition: border-color 0.15s ease;
+        border-top: 4px solid rgba(255, 255, 255, 0.25) !important;
+        border-radius: 16px;
+        padding: 20px 24px;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .metric-box:hover {
-        border-color: #2563eb;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
     }
-    .metric-box.accent-blue  { border-top-color: #2563eb; }
-    .metric-box.accent-red   { border-top-color: #dc2626; }
-    .metric-box.accent-gold  { border-top-color: #ca8a04; }
-    .metric-box.accent-green { border-top-color: #16a34a; }
+    .metric-box.accent-blue  { border-top-color: #3b82f6 !important; }
+    .metric-box.accent-red   { border-top-color: #f43f5e !important; }
+    .metric-box.accent-gold  { border-top-color: #eab308 !important; }
+    .metric-box.accent-green { border-top-color: #22c55e !important; }
     .metric-title {
-        font-size: 0.78rem;
+        font-size: 0.95rem !important;
         color: var(--text-color);
-        opacity: 0.7;
+        opacity: 0.78;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.06em;
+        font-weight: 600;
     }
     .metric-val {
-        font-size: 1.55rem;
-        font-weight: 700;
+        font-size: 2.15rem !important;
+        font-weight: 800;
         color: var(--text-color);
-        margin-top: 2px;
+        margin-top: 4px;
     }
-    /* Bigger, clearer navigation tabs (theme-adaptive) */
-    button[data-baseweb="tab"] {
-        font-size: 1.05rem !important;
-        font-weight: 600 !important;
-        padding: 14px 22px !important;
-        margin-right: 6px !important;
-        background-color: var(--secondary-background-color) !important;
-        border: 1px solid rgba(128, 128, 128, 0.28) !important;
-        border-radius: 8px 8px 0 0 !important;
-        color: var(--text-color) !important;
-    }
-    button[data-baseweb="tab"] p {
-        font-size: 1.02rem !important;
-        font-weight: 600 !important;
-        color: var(--text-color) !important;
-    }
-    button[data-baseweb="tab"][aria-selected="true"] {
-        background-color: var(--background-color) !important;
-        border-bottom: 3px solid #e11d48 !important;
-    }
+
     .answer-card {
-        background-color: var(--secondary-background-color);
-        border: 1px solid rgba(128, 128, 128, 0.28);
-        border-left: 4px solid #2563eb;
-        border-radius: 6px;
-        padding: 16px 20px;
-        line-height: 1.65;
-        margin-top: 10px;
+        border-left: 5px solid #3b82f6 !important;
+        border-radius: 14px;
+        padding: 20px 26px;
+        line-height: 1.7;
+        margin-top: 12px;
+        font-size: 1.15rem !important;
         color: var(--text-color);
     }
     .entity-card {
-        background-color: var(--secondary-background-color);
-        border: 1px solid rgba(128, 128, 128, 0.28);
-        border-left: 4px solid #16a34a;
-        border-radius: 6px;
-        padding: 14px 18px;
-        line-height: 1.75;
-        font-size: 0.94rem;
+        border-left: 5px solid #22c55e !important;
+        border-radius: 14px;
+        padding: 18px 22px;
+        line-height: 1.85;
+        font-size: 1.1rem !important;
         color: var(--text-color);
     }
     .entity-card code, .answer-card code {
-        padding: 2px 5px;
-        border-radius: 4px;
-        background-color: rgba(128, 128, 128, 0.18);
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 1.02rem !important;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.12);
         color: var(--text-color);
     }
+
     .app-footer {
         margin-top: 32px;
-        padding-top: 14px;
-        border-top: 1px solid rgba(128, 128, 128, 0.28);
+        padding: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
         text-align: center;
-        font-size: 0.82rem;
+        font-size: 0.98rem !important;
         color: var(--text-color);
-        opacity: 0.65;
+        opacity: 0.7;
+    }
+
+    /* Glassmorphic full-width navigation & action buttons */
+    div[data-testid="stButton"] button,
+    div[data-testid="stDownloadButton"] button {
+        min-height: 56px !important;
+        font-weight: 700 !important;
+        padding: 10px 18px !important;
+        border-radius: 14px !important;
+        backdrop-filter: blur(14px) saturate(140%) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+    }
+    div[data-testid="stButton"] button[kind="secondary"] {
+        background: rgba(128, 128, 148, 0.12) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    div[data-testid="stButton"] button[kind="secondary"]:hover {
+        background: rgba(128, 128, 148, 0.22) !important;
+        border-color: rgba(255, 255, 255, 0.30) !important;
+        transform: translateY(-2px) !important;
+    }
+    div[data-testid="stButton"] button[kind="primary"] {
+        background: linear-gradient(135deg, rgba(225, 29, 72, 0.88), rgba(244, 63, 94, 0.78)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.26) !important;
+        box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    div[data-testid="stButton"] button[kind="primary"]:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 10px 28px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+    }
+    div[data-testid="stButton"] button p,
+    div[data-testid="stDownloadButton"] button p {
+        font-size: 1.2rem !important;
+        font-weight: 700 !important;
+    }
+    hr {
+        border-color: rgba(255, 255, 255, 0.12) !important;
     }
     </style>
     """,
@@ -208,6 +312,8 @@ def init_session():
         st.session_state.qa_input = ""
     if "pending_question" not in st.session_state:
         st.session_state.pending_question = None
+    if "active_tab" not in st.session_state:
+        st.session_state.active_tab = "qa"
 
 
 def answer_freeform_query(question: str, records: list[dict], top_k: int = 4) -> InvestigationResult:
@@ -381,18 +487,25 @@ with m4:
 
 st.write("")
 
-# 4. Main Navigation Tabs
-tab_qa, tab_evidence, tab_graph, tab_eval = st.tabs(
-    [
-        "1. Ask a Question",
-        "2. Evidence Files & Clues",
-        "3. Relationship Map",
-        "4. Accuracy Results",
-    ]
-)
+# 4. Full-Width Button Navigation Bar
+nav_items = [
+    ("qa", "1. Ask a Question"),
+    ("evidence", "2. Evidence Files & Clues"),
+    ("graph", "3. Relationship Map"),
+    ("eval", "4. Accuracy Results"),
+]
+nav_cols = st.columns(4)
+for col, (tab_key, tab_label) in zip(nav_cols, nav_items):
+    with col:
+        btn_type = "primary" if st.session_state.active_tab == tab_key else "secondary"
+        if st.button(tab_label, key=f"nav_{tab_key}", type=btn_type, use_container_width=True):
+            st.session_state.active_tab = tab_key
+            st.rerun()
+
+st.divider()
 
 # TAB 1: Ask a Question
-with tab_qa:
+if st.session_state.active_tab == "qa":
     st.subheader("Ask a Question About the Evidence")
     st.write("Type a question below to search all loaded files and verify every claim with SHA-256 hashes.")
 
@@ -490,7 +603,7 @@ with tab_qa:
         )
 
 # TAB 2: Evidence Files & Clues
-with tab_evidence:
+elif st.session_state.active_tab == "evidence":
     st.subheader("Loaded Files & Extracted Clues")
     rows = []
     for r in st.session_state.records:
@@ -514,7 +627,7 @@ with tab_evidence:
             st.code(r["text"], language="text")
 
 # TAB 3: Relationship Map (Offline SVG)
-with tab_graph:
+elif st.session_state.active_tab == "graph":
     st.subheader("How Everything Connects")
     st.caption("Green = File | Red = Suspect | Gold = Wallet | Blue = IP Address")
 
@@ -569,39 +682,39 @@ with tab_graph:
             mx, my = (x1 + x2) / 2, (y1 + cy) / 2
             edge_svg.append(
                 f'<path d="M {x1} {y1} Q {mx} {cy} {x2} {y2}" fill="none" stroke="{col}" stroke-width="2" marker-end="url(#arrow)" opacity="0.9" />'
-                f'<text x="{mx}" y="{my}" fill="#e2e8f0" font-size="11" font-family="Segoe UI, sans-serif" text-anchor="middle" stroke="#0f172a" stroke-width="4" paint-order="stroke">{_html.escape(lbl)}</text>'
+                f'<text x="{mx}" y="{my}" fill="#e2e8f0" font-size="13" font-family="Segoe UI, sans-serif" text-anchor="middle" stroke="#0f172a" stroke-width="4" paint-order="stroke">{_html.escape(lbl)}</text>'
             )
         else:
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2 - 10
             edge_svg.append(
                 f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="2" marker-end="url(#arrow)" opacity="0.9" />'
-                f'<text x="{mx}" y="{my}" fill="#e2e8f0" font-size="11" font-family="Segoe UI, sans-serif" text-anchor="middle" stroke="#0f172a" stroke-width="4" paint-order="stroke">{_html.escape(lbl)}</text>'
+                f'<text x="{mx}" y="{my}" fill="#e2e8f0" font-size="13" font-family="Segoe UI, sans-serif" text-anchor="middle" stroke="#0f172a" stroke-width="4" paint-order="stroke">{_html.escape(lbl)}</text>'
             )
 
     node_svg = []
     for nid, (x, y, label, color, shape) in nodes_map.items():
         safe_lbl = _html.escape(label)
         if shape == "rect":
-            geom = f'<rect x="{x-68}" y="{y-20}" width="136" height="40" rx="6" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
+            geom = f'<rect x="{x-72}" y="{y-22}" width="144" height="44" rx="6" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
         elif shape == "diamond":
-            geom = f'<polygon points="{x},{y-26} {x+30},{y} {x},{y+26} {x-30},{y}" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
+            geom = f'<polygon points="{x},{y-28} {x+32},{y} {x},{y+28} {x-32},{y}" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
         elif shape == "triangle":
-            geom = f'<polygon points="{x},{y-26} {x+28},{y+22} {x-28},{y+22}" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
+            geom = f'<polygon points="{x},{y-28} {x+30},{y+24} {x-30},{y+24}" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
         else:
-            geom = f'<circle cx="{x}" cy="{y}" r="24" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
+            geom = f'<circle cx="{x}" cy="{y}" r="26" fill="#1e293b" stroke="{color}" stroke-width="2.5"/>'
         node_svg.append(
-            f'<g>{geom}<text x="{x}" y="{y+44}" fill="#f8fafc" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">{safe_lbl}</text></g>'
+            f'<g>{geom}<text x="{x}" y="{y+48}" fill="#f8fafc" font-size="15" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">{safe_lbl}</text></g>'
         )
 
     lane_headers = (
-        '<text x="120" y="34" fill="#4ade80" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">EVIDENCE FILES</text>'
-        '<text x="380" y="34" fill="#f87171" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">SUSPECTS</text>'
-        '<text x="640" y="34" fill="#facc15" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">CRYPTO WALLETS</text>'
-        '<text x="900" y="34" fill="#38bdf8" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">IP ADDRESSES</text>'
+        '<text x="120" y="34" fill="#4ade80" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">EVIDENCE FILES</text>'
+        '<text x="380" y="34" fill="#f87171" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">SUSPECTS</text>'
+        '<text x="640" y="34" fill="#facc15" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">CRYPTO WALLETS</text>'
+        '<text x="900" y="34" fill="#38bdf8" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">IP ADDRESSES</text>'
     )
 
     svg_html = f"""
-    <div style="background:#0f172a; border:1px solid rgba(128,128,128,0.35); border-radius:8px; padding:12px; overflow-x:auto;">
+    <div style="background:rgba(15, 23, 42, 0.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.16); border-radius:16px; box-shadow:0 8px 32px rgba(0,0,0,0.28); padding:14px; overflow-x:auto;">
       <svg viewBox="0 0 1040 {svg_h}" width="100%" height="{svg_h}" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -614,10 +727,10 @@ with tab_graph:
       </svg>
     </div>
     """
-    components.html(svg_html, height=svg_h + 40, scrolling=False)
+    components.html(svg_html, height=svg_h + 44, scrolling=False)
 
 # TAB 4: Accuracy Results (live from week11_evaluation_metrics.json)
-with tab_eval:
+elif st.session_state.active_tab == "eval":
     st.subheader("Test Results (Hybrid GraphRAG vs. Vector-Only)")
     st.write("Loaded directly from `reports/week11_evaluation_metrics.json`.")
 
